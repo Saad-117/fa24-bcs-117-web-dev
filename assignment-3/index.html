@@ -25,14 +25,16 @@
                         <li class="nav-item"><a class="nav-link" href="#">WOMEN</a></li>
                     </ul>
                 </div>
-                <div class="d-flex gap-3">
+                <div class="d-flex gap-3 align-items-center">
                     <a href="#"><i class="bi bi-search"></i></a>
-                    <a href="#"><i class="bi bi-bag"></i></a>
+                    <a href="cart.html" class="position-relative" aria-label="Cart">
+                        <i class="bi bi-bag"></i>
+                        <span id="cart-count" class="cart-badge">0</span>
+                    </a>
                 </div>
             </div>
         </nav>
     </header>
-
     <main>
         <section class="hero d-flex align-items-end justify-content-end">
             <div class="text-end p-5">
@@ -48,30 +50,10 @@
         <section>
             <div class="container-fluid">
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
-                    <div class="col">
-                        <div class="tile tile-blue">
-                            <img src="images/shoe1.webp" alt="Blue sneaker" class="img-fluid px-3">
-                            <a class="btn btn-outline-light rounded-pill" href="#">Shop Men</a>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="tile tile-brown">
-                            <img src="images/shoe2.webp" alt="Gray and brown sneaker" class="img-fluid px-3">
-                            <a class="btn btn-outline-light rounded-pill" href="#">Mens</a>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="tile tile-pink">
-                            <img src="images/shoe3.webp" alt="Pink flat shoe" class="img-fluid px-3">
-                            <a class="btn btn-outline-light rounded-pill" href="#">Womens</a>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="tile tile-green">
-                            <img src="images/shoe4.webp" alt="Green knit sneaker" class="img-fluid px-3">
-                            <a class="btn btn-outline-light rounded-pill" href="#">Best Sellers</a>
-                        </div>
-                    </div>
+                    <div class="col"><div class="tile tile-blue"><img src="images/shoe1.webp" alt="Blue sneaker" class="img-fluid px-3"><a class="btn btn-outline-light rounded-pill" href="#">Shop Men</a></div></div>
+                    <div class="col"><div class="tile tile-brown"><img src="images/shoe2.webp" alt="Gray and brown sneaker" class="img-fluid px-3"><a class="btn btn-outline-light rounded-pill" href="#">Mens</a></div></div>
+                    <div class="col"><div class="tile tile-pink"><img src="images/shoe3.webp" alt="Pink flat shoe" class="img-fluid px-3"><a class="btn btn-outline-light rounded-pill" href="#">Womens</a></div></div>
+                    <div class="col"><div class="tile tile-green"><img src="images/shoe4.webp" alt="Green knit sneaker" class="img-fluid px-3"><a class="btn btn-outline-light rounded-pill" href="#">Best Sellers</a></div></div>
                 </div>
             </div>
         </section>
@@ -79,87 +61,9 @@
         <section class="best-sellers">
             <div class="container-fluid">
                 <h2>BEST SELLERS</h2>
-                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 flex-nowrap overflow-x-auto">
-                    <div class="col">
-                        <div class="card">
-                            <img src="images/best seller1.webp" class="card-img-top" alt="Women's canvas cruiser sneaker">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="product.html">Women's Canvas Cruiser</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="images/best seller2.webp" class="card-img-top" alt="Jogger shoes">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="product.html">Joggers</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="images/best seller3.webp" class="card-img-top" alt="Gray shoes">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="product.html">Gray Shoes</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="images/best seller4.webp" class="card-img-top" alt="Brown shoes">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="product.html">Brown Shoes</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="images/shoe4.webp" class="card-img-top" alt="Green knit sneaker">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="product.html">Women's Green Sneaker</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="images/shoe3.webp" class="card-img-top" alt="Pink flat shoes">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="product.html">Women's Pink Shoes</a></h5>
-                                <p class="card-text">$35</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="images/shoe2.webp" class="card-img-top" alt="Gray and brown runner">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="product.html">Women's Runners</a></h5>
-                                <p class="card-text">$65</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="images/shoe1.webp" class="card-img-top" alt="Blue sneaker">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="product.html">Blue Shoes</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
+                <!-- Cards are rendered by shop.js from products.json -->
+                <div id="product-grid" class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 flex-nowrap overflow-x-auto">
+                    <p class="text-muted">Loading products…</p>
                 </div>
             </div>
         </section>
@@ -167,24 +71,9 @@
         <section class="info-section">
             <div class="container-fluid">
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
-                    <div class="col">
-                        <div class="info-card">
-                            <h5>Wear all day comfort</h5>
-                            <p>Lightweight, bouncy, and wildly comfortable.</p>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="info-card">
-                            <h5>Designed for everyday wear</h5>
-                            <p>Easy-to-wear styles made for daily routines.</p>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="info-card">
-                            <h5>Materials from the earth</h5>
-                            <p>We replace petroleum-based synthetics with natural materials.</p>
-                        </div>
-                    </div>
+                    <div class="col"><div class="info-card"><h5>Wear all day comfort</h5><p>Lightweight, bouncy, and wildly comfortable.</p></div></div>
+                    <div class="col"><div class="info-card"><h5>Designed for everyday wear</h5><p>Easy-to-wear styles made for daily routines.</p></div></div>
+                    <div class="col"><div class="info-card"><h5>Materials from the earth</h5><p>We replace petroleum-based synthetics with natural materials.</p></div></div>
                 </div>
             </div>
         </section>
@@ -199,7 +88,6 @@
                         <input class="signup-input" type="email" placeholder="Email Address">
                         <button class="signup-btn" type="button">Sign Up</button>
                     </form>
-
                     <h5 class="follow-heading">Follow the flock</h5>
                     <div class="d-flex gap-3">
                         <a class="social" href="#"><i class="bi bi-instagram"></i></a>
@@ -210,7 +98,6 @@
                         <a class="social" href="#"><i class="bi bi-youtube"></i></a>
                     </div>
                 </div>
-
                 <div class="col-12 col-lg-7">
                     <div class="row row-cols-1 row-cols-md-3 g-4">
                         <div class="col">
@@ -244,7 +131,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="footer-bottom d-flex flex-wrap justify-content-between gap-3">
                 <span>&copy;AB DNAM LLC 2026. All Rights Reserved</span>
                 <a href="#">Refund policy</a>
@@ -256,5 +142,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="cart.js"></script>
+    <script src="shop.js"></script>
 </body>
 </html>
