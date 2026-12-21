@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 3 - Drill 3: Email Validator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 40px 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    #email {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 2px solid #999;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    /* JavaScript adds the class "valid" or "invalid" to change these colors */
+    #email.valid   { border-color: #1a7f37; }
+    #email.invalid { border-color: #c62828; }
+
+    /* min-height reserves space so the card does not jump when the message appears */
+    #message {
+      min-height: 20px;
+      margin: 10px 0 0;
+      font-size: 14px;
+    }
+
+    #message.valid   { color: #1a7f37; }
+    #message.invalid { color: #c62828; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <label for="email">Email address</label>
+
+    <!-- type="text" on purpose: the browser's built-in email check would
+         compete with our own regular expression, so we do the checking ourselves. -->
+    <input id="email" type="text" placeholder="name@example.com" autocomplete="off">
+
+    <!-- aria-live makes screen readers announce the message when it changes -->
+    <p id="message" aria-live="polite"></p>
+  </div>
+
+  <script>
+    // 1) GRAB THE ELEMENTS we need.
+    const emailInput = document.getElementById('email');
+    const messageEl = document.getElementById('message');
+
+    // 2) THE REGULAR EXPRESSION (the pattern a valid email must match).
+    //    Piece by piece:
+    //    ^                       start of the text
+    //    [A-Za-z0-9._%+-]+       part before @: letters, digits and . _ % + -  (1 or more)
+    //    @                       one literal @ sign
+    //    [A-Za-z0-9-]+           first domain label, e.g. "mail"
+    //    (\.[A-Za-z0-9-]+)*      zero or more extra labels, e.g. ".example"
+    //    \.[A-Za-z]{2,}          last dot + ending of 2+ letters, e.g. ".com" or ".pk"
+    //    $                       end of the text (nothing allowed after it)
+    const emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+    // 3) VALIDATE: runs every time the user types.
+    function validateEmail() {
+      const value = emailInput.value.trim();   // text typed so far, without edge spaces
+
+      // Empty box: go back to the neutral look (no error before the user types).
+      if (value === '') {
+        emailInput.className = '';
+        messageEl.className = '';
+        messageEl.textContent = '';
+        return;
+      }
+
+      // regex.test(text) returns true if the text matches the pattern, else false.
+      if (emailPattern.test(value)) {
+        emailInput.className = 'valid';     // green border
+        messageEl.className = 'valid';      // green text
+        messageEl.textContent = '\u2713 Looks good - valid email';       // \u2713 = check mark
+      } else {
+        emailInput.className = 'invalid';   // red border
+        messageEl.className = 'invalid';    // red text
+        messageEl.textContent = '\u2717 Invalid email - try name@example.com';   // \u2717 = cross
+      }
+    }
+
+    // 4) EVENTS: 'input' fires on every keystroke, so feedback is real time.
+    emailInput.addEventListener('input', validateEmail);
+  </script>
+</body>
+</html>

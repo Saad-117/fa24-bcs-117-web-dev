@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 3 - Drill 1: Quantity Stepper</title>
+
+  <style>
+    /* Center the stepper in the middle of the page */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* The white card that holds:  [-]  number  [+]  */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fff;
+      padding: 20px 28px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .stepper button {
+      width: 42px;
+      height: 42px;
+      font-size: 24px;
+      cursor: pointer;
+      border: 1px solid #333;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .stepper button:hover:not(:disabled) {
+      background: #e8e8e8;
+    }
+
+    /* Greyed-out look when the minus button is disabled (quantity is 1) */
+    .stepper button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    #quantity {
+      min-width: 48px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- The stepper: minus button, the number, plus button.
+       Each element has an id so JavaScript can find it. -->
+  <div class="stepper">
+    <button id="minus" type="button" aria-label="Decrease quantity">-</button>
+    <span id="quantity" aria-live="polite">1</span>
+    <button id="plus" type="button" aria-label="Increase quantity">+</button>
+  </div>
+
+  <script>
+    // 1) GRAB THE ELEMENTS we need.
+    //    document.getElementById() finds one element by its id attribute.
+    const minusBtn = document.getElementById('minus');
+    const plusBtn = document.getElementById('plus');
+    const quantityEl = document.getElementById('quantity');
+
+    // 2) STATE: keep the current number in a JavaScript variable.
+    //    The page only DISPLAYS it; this variable is the real value.
+    const MIN_QUANTITY = 1;   // the lowest allowed value
+    let quantity = 1;         // start at 1
+
+    // 3) RENDER: one function that updates everything the user sees.
+    //    Calling it after every change keeps the page and the variable in sync.
+    function render() {
+      quantityEl.textContent = quantity;              // show the number
+      minusBtn.disabled = quantity <= MIN_QUANTITY;   // disable "-" when at the minimum
+    }
+
+    // 4) EVENTS: run a function whenever a button is clicked.
+    //    addEventListener('click', function) = "when clicked, do this".
+    plusBtn.addEventListener('click', function () {
+      quantity = quantity + 1;   // add one
+      render();                  // refresh the screen
+    });
+
+    minusBtn.addEventListener('click', function () {
+      // The guard: only subtract if we stay at or above the minimum.
+      // The button is already disabled at 1, but this check keeps the
+      // "never below 1" rule safe even if the button were enabled by mistake.
+      if (quantity > MIN_QUANTITY) {
+        quantity = quantity - 1;
+      }
+      render();
+    });
+
+    // 5) Draw the starting state once when the page loads.
+    render();
+  </script>
+</body>
+</html>

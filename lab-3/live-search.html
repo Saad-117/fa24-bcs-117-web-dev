@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 3 - Drill 2: Live Search</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 40px 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 16px;
+    }
+
+    #search {
+      width: 100%;
+      box-sizing: border-box;   /* so the padding does not make it wider than the card */
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1px solid #999;
+      border-radius: 6px;
+    }
+
+    #count {
+      margin: 10px 0;
+      font-size: 13px;
+      color: #666;
+    }
+
+    #results {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #results li {
+      padding: 10px 4px;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Style for the "no results" message */
+    #results li.empty {
+      color: #c62828;
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Product Search</h1>
+
+    <!-- Just an input, NOT inside a <form>, so nothing can submit or reload the page. -->
+    <input id="search" type="text" placeholder="Type to search products..." autocomplete="off">
+    <p id="count"></p>
+
+    <!-- JavaScript fills this list with <li> items -->
+    <ul id="results"></ul>
+  </div>
+
+  <script>
+    // 1) THE DATA: a hardcoded array of exactly 10 product names.
+    const products = [
+      'Wool Runner Sneakers',
+      'Trail Running Shoes',
+      'Cotton Crew T-Shirt',
+      'Merino Wool Sweater',
+      'Canvas Backpack',
+      'Leather Wallet',
+      'Denim Jacket',
+      'Wireless Headphones',
+      'Steel Water Bottle',
+      'Baseball Cap'
+    ];
+
+    // 2) GRAB THE ELEMENTS we need.
+    const searchInput = document.getElementById('search');
+    const resultsList = document.getElementById('results');
+    const countEl = document.getElementById('count');
+
+    // 3) RENDER: takes an array of names and rebuilds the <ul> from scratch.
+    function renderList(items) {
+      resultsList.innerHTML = '';   // remove the old <li> items first
+
+      // Nothing matched: show one friendly message instead of an empty list.
+      if (items.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'empty';
+        li.textContent = 'No products found';
+        resultsList.appendChild(li);
+      }
+
+      // Create one <li> for each matching product.
+      items.forEach(function (name) {
+        const li = document.createElement('li');   // make a new <li> element
+        li.textContent = name;                     // put the product name inside it
+        resultsList.appendChild(li);               // add it to the <ul> on the page
+      });
+
+      countEl.textContent = 'Showing ' + items.length + ' of ' + products.length + ' products';
+    }
+
+    // 4) FILTER: runs every time the text in the box changes.
+    function filterProducts() {
+      // .trim() removes spaces at the ends, .toLowerCase() makes it case-insensitive
+      const query = searchInput.value.trim().toLowerCase();
+
+      // .filter() keeps only the names that pass the test.
+      // .includes(query) is true if the name contains the typed text anywhere.
+      // An empty query ('') is "included" in every name, so everything shows.
+      const matches = products.filter(function (name) {
+        return name.toLowerCase().includes(query);
+      });
+
+      renderList(matches);
+    }
+
+    // 5) EVENTS: the 'input' event fires on every keystroke, paste, or delete,
+    //    so the list updates live with no button and no page reload.
+    searchInput.addEventListener('input', filterProducts);
+
+    // 6) Show the full list when the page first loads.
+    renderList(products);
+  </script>
+</body>
+</html>
