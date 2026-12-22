@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 4 - Products from the API</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 40px 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 16px;
+    }
+
+    #status {
+      color: #666;
+      font-size: 14px;
+    }
+
+    #status.error {
+      color: #c62828;
+    }
+
+    #product-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #product-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 4px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .category {
+      color: #888;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Products</h1>
+
+    <!-- Shows "Loading..." or an error message -->
+    <p id="status">Loading...</p>
+
+    <!-- JavaScript fills this list with the products from the server -->
+    <ul id="product-list"></ul>
+  </div>
+
+  <script>
+    // The address of our endpoint. The server (node server.js) must be running.
+    const API_URL = 'http://localhost:3000/api/products';
+
+    const statusEl = document.getElementById('status');
+    const listEl = document.getElementById('product-list');
+
+    // "async" lets us use "await" inside, which waits for the server's answer
+    // without freezing the page.
+    async function loadProducts() {
+      try {
+        // 1) Send the GET request and wait for the response.
+        const response = await fetch(API_URL);
+
+        // 2) response.ok is true for status 200-299. Otherwise treat it as an error.
+        if (!response.ok) {
+          throw new Error('Server answered with status ' + response.status);
+        }
+
+        // 3) Turn the JSON text in the response into a real JavaScript array.
+        const products = await response.json();
+
+        // 4) Hide the "Loading..." text and draw the list.
+        statusEl.textContent = '';
+        renderProducts(products);
+      } catch (error) {
+        // Runs if the server is off, the network fails, or we threw an error above.
+        statusEl.textContent = 'Could not load products. Is the server running? (' + error.message + ')';
+        statusEl.className = 'error';
+      }
+    }
+
+    // Build one <li> per product and add it to the <ul>.
+    function renderProducts(products) {
+      listEl.innerHTML = '';   // clear anything old first
+
+      products.forEach(function (product) {
+        const li = document.createElement('li');   // make a new <li>
+
+        const nameEl = document.createElement('span');
+        nameEl.textContent = product.name + ' ';
+
+        const categoryEl = document.createElement('span');
+        categoryEl.className = 'category';
+        categoryEl.textContent = '(' + product.category + ')';
+        nameEl.appendChild(categoryEl);
+
+        const priceEl = document.createElement('strong');
+        priceEl.textContent = '$' + product.price;
+
+        li.appendChild(nameEl);    // put the pieces inside the <li>
+        li.appendChild(priceEl);
+        listEl.appendChild(li);    // put the <li> into the <ul> on the page
+      });
+    }
+
+    // Start loading as soon as the page opens.
+    loadProducts();
+  </script>
+</body>
+</html>
