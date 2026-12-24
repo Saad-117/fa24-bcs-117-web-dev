@@ -45,89 +45,25 @@
         <section class="best-sellers">
             <div class="container-fluid">
                 <h2>BEST SELLERS</h2>
-                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 flex-nowrap overflow-x-auto">
-                    <div class="col">
-                        <div class="card">
-                            <img src="/images/best seller1.webp" class="card-img-top" alt="Women's canvas cruiser sneaker">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="/products/1">Women's Canvas Cruiser</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="/images/best seller2.webp" class="card-img-top" alt="Jogger shoes">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="/products/1">Joggers</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="/images/best seller3.webp" class="card-img-top" alt="Gray shoes">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="/products/1">Gray Shoes</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="/images/best seller4.webp" class="card-img-top" alt="Brown shoes">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="/products/1">Brown Shoes</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="/images/shoe4.webp" class="card-img-top" alt="Green knit sneaker">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="/products/1">Women's Green Sneaker</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="/images/shoe3.webp" class="card-img-top" alt="Pink flat shoes">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="/products/1">Women's Pink Shoes</a></h5>
-                                <p class="card-text">$35</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="/images/shoe2.webp" class="card-img-top" alt="Gray and brown runner">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="/products/1">Women's Runners</a></h5>
-                                <p class="card-text">$65</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card">
-                            <img src="/images/shoe1.webp" class="card-img-top" alt="Blue sneaker">
-                            <div class="card-body">
-                                <h5 class="card-title"><a href="/products/1">Blue Shoes</a></h5>
-                                <p class="card-text">$75</p>
-                                <a class="btn btn-dark rounded-pill w-100" href="#">Add to Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                <% if (products.length === 0) { %>
+  <p>No products available</p>
+<% } else { %>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 flex-nowrap overflow-x-auto">
+    <% products.forEach(function (p) { %>
+      <div class="col">
+        <div class="card">
+          <img src="<%= p.image %>" class="card-img-top" alt="<%= p.name %>">
+          <div class="card-body">
+            <h5 class="card-title"><a href="/products/<%= p.id %>"><%= p.name %></a></h5>
+            <p class="card-text">$<%= p.price.toFixed(2) %></p>
+            <a class="btn btn-dark rounded-pill w-100" href="/products/<%= p.id %>">View</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+            </div> 
         </section>
 
         <section class="info-section">
